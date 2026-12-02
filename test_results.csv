@@ -1,0 +1,3 @@
+trial,version,timestamp,model,rating,raw_output
+1,A,2026-12-01T19:27:26.841350,claude-sonnet-5-5,7,"RATING: 7 |  | The site is aimed at women who are curious about hockey but don't want to admit they're confused. It has plain-language rules, a cheap way to watch, easy players to follow, and a friendly, no-pressure tone, so it's exactly what I'd look for."
+2,A,2026-12-01T19:27:28.362308,claude-sonnet-5-5,6,"RATING: 6 |  | The site is aimed at women who are curious about hockey but don't want to admit they're confused, and its plain-language rules, low-cost viewing options, and player picks are what I'd want as a beginner, though it's small and volunteer-run, so I'd want to see how deep the content goes."
