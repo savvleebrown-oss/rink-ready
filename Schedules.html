@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedules — Rink Ready</title>
+<meta name="description" content="How the NHL and PWHL seasons run, a sample week from each league, time zone conversions, and where to find the real schedule.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--ink:#0f1b26;--ink-2:#46565f;--ice:#f3f7f9;--paper:#ffffff;--line:#dbe4ea;--deep:#102a36;--accent:#b93a2b;--accent-dark:#93291d;--accent-2:#f8e8e4;--radius:16px;--wrap:70rem}
+html{-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;min-height:100vh;margin:0;background:var(--ice);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.65}
+h1,h2,h3,h4{margin:0 0 .55em;line-height:1.12;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(2rem,1.4rem + 2.9vw,3.4rem);line-height:1.04}
+h2{font-size:clamp(1.45rem,1.2rem + 1.2vw,2.05rem)}
+h3{font-size:1.1rem;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{color:var(--accent-dark)}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+main{flex:1}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
+.skip{position:absolute;left:-9999px;top:0;z-index:30;padding:.7rem 1rem;background:var(--paper);color:var(--ink);font-weight:700}
+.skip:focus{left:0}
+.notice{background:var(--deep);color:#e4eef3}
+.notice p{max-width:var(--wrap);margin:0 auto;padding:.62rem clamp(1.1rem,4vw,2.5rem);font-size:.76rem;line-height:1.5;letter-spacing:.01em;text-align:center}
+.masthead{background:var(--paper);border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;flex-direction:column;gap:.85rem;padding-block:1rem}
+@media (min-width:52rem){.masthead .wrap{flex-direction:row;align-items:center;justify-content:space-between}}
+.brand{display:flex;align-items:center;gap:.7rem;color:inherit;text-decoration:none}
+.brand-mark{display:grid;place-items:center;flex:0 0 auto;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--deep);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:.95rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.brand-tag{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.nav ul{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
+.nav a{display:block;padding:.5rem .85rem;border:1px solid var(--line);border-radius:999px;background:#fbfdfe;color:var(--ink-2);font-size:.86rem;font-weight:600;text-decoration:none}
+.nav a:hover{background:var(--ice);border-color:#c2d0d9;color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.hero{background:linear-gradient(180deg,#fff,var(--ice));border-bottom:1px solid var(--line);padding-block:clamp(2.1rem,5vw,3.8rem)}
+.hero .wrap{display:grid;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+@media (min-width:56rem){.hero .wrap{grid-template-columns:1.12fr .88fr}}
+.hero-inner .wrap{display:block}
+.hero-inner h1{font-size:clamp(1.9rem,1.35rem + 2.3vw,2.9rem)}
+.eyebrow{margin:0 0 .9rem;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{max-width:46ch;font-size:clamp(1.04rem,1rem + .35vw,1.18rem);color:var(--ink-2)}
+.hero-inner .lede{max-width:64ch}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.78rem 1.3rem;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#fff;font-size:.93rem;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn.ghost{background:transparent;border-color:#bdcbd4;color:var(--ink)}
+.btn.ghost:hover{background:var(--paper);border-color:var(--ink-2);color:var(--ink)}
+.section{padding-block:clamp(2.1rem,4.5vw,3.4rem)}
+.section-head{max-width:60ch;margin-bottom:1.7rem}
+.section-head h2{margin-bottom:.4rem}
+.section-head p{margin:0;color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+.meta{margin:0;font-size:.78rem;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;padding:1.35rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.card h3{margin-bottom:.35rem}
+.card p{font-size:.94rem;color:var(--ink-2)}
+.card-link{margin-top:auto;padding-top:.6rem;font-size:.88rem;font-weight:700;text-decoration:none}
+.card-link:hover{text-decoration:underline}
+.pill{display:inline-block;margin:0 0 .6rem;padding:.22rem .6rem;border-radius:999px;background:var(--accent-2);color:var(--accent-dark);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.facts{display:grid;gap:.85rem;margin:0}
+.facts div{padding:.9rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.facts dt{font-weight:800;font-size:.98rem}
+.facts dd{margin:.25rem 0 0;font-size:.92rem;color:var(--ink-2)}
+@media (min-width:48rem){.facts{grid-template-columns:repeat(2,1fr)}}
+.table-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;min-width:38rem;border-collapse:collapse;font-size:.92rem}
+caption{padding:.85rem 1rem;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:.8rem;text-align:left}
+th,td{padding:.7rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#f7fafb;color:var(--ink-2);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.jump a{display:block;padding:.4rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-2);font-size:.8rem;font-weight:600;text-decoration:none}
+.jump a:hover{border-color:var(--ink-2);color:var(--ink)}
+.quote{margin:1.5rem 0 0;padding:1.3rem 1.5rem;background:var(--paper);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-style:italic;font-size:1.12rem;line-height:1.5}
+.quote p{margin:0}
+.quote footer{margin-top:.8rem;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-style:normal;font-size:.8rem;color:var(--ink-2)}
+.callout{padding:1.35rem;background:var(--accent-2);border:1px solid #eed3cc;border-radius:var(--radius)}
+.callout h2,.callout h3{color:#8d2a1e}
+.callout ul{margin:0;padding-left:1.1rem}
+.callout li{margin-bottom:.45rem;font-size:.94rem}
+.callout li:last-child{margin-bottom:0}
+.rink-figure{padding:1rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 20px 44px -34px rgba(16,42,54,.55)}
+figure{margin:0 0 1.5rem}
+figcaption{margin-top:.7rem;font-size:.78rem;color:var(--ink-2);text-align:center}
+.site-footer{margin-top:auto;background:var(--deep);color:#c9dbe4}
+.site-footer .wrap{display:grid;gap:1.8rem;padding-block:clamp(2rem,4vw,3rem)}
+@media (min-width:52rem){.site-footer .wrap{grid-template-columns:1.3fr 1fr}}
+.site-footer h2{margin-bottom:.7rem;color:#fff;font-size:.72rem;letter-spacing:.18em}
+.site-footer p{margin:0 0 .7rem;font-size:.9rem;color:#b3c8d3}
+.site-footer a{color:#fff}
+.site-footer .brand-name{color:#fff}
+.site-footer .brand-tag{color:#9fb8c5}
+.footer-nav{display:grid;gap:.4rem;margin:0;padding:0;list-style:none;font-size:.92rem}
+.footer-nav a{text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+.footer-notice{grid-column:1/-1;margin:0;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.18);font-size:.76rem;line-height:1.6;color:#a6bfcb}
+</style>
+</head>
+<body>
+<a class="skip" href__="#main">Skip to content</a>
+
+<div class="notice" role="note">
+  <p>This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.</p>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href__="index.html">
+      <span class="brand-mark" aria-hidden="true">RR</span>
+      <span class="brand-text">
+        <span class="brand-name">Rink Ready</span>
+        <span class="brand-tag">Women's hockey, explained</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href__="index.html">Home</a></li>
+        <li><a href__="rules.html">Rules</a></li>
+        <li><a href__="watch.html">Where to Watch</a></li>
+        <li><a href__="teams.html">Teams &amp; Follows</a></li>
+        <li><a href__="merch.html">Merch</a></li>
+        <li><a href__="schedules.html" aria-current="page">Schedules</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero hero-inner">
+    <div class="wrap">
+      <p class="eyebrow">Schedules</p>
+      <h1>Two leagues, one page, no scrolling through apps.</h1>
+      <p class="lede">An NHL season is eighty-two games; a PWHL season is about thirty. That difference shapes everything about how you follow each one. Here is how both calendars work, a sample week from each league so you can see the rhythm, and where the real schedule lives.</p>
+      <ul class="jump">
+        <li><a href__="#seasons">How each season runs</a></li>
+        <li><a href__="#nhl">NHL week</a></li>
+        <li><a href__="#pwhl">PWHL week</a></li>
+        <li><a href__="#times">Time zones</a></li>
+        <li><a href__="#check">Where to check</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="seasons">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How each season runs</h2>
+        <p>Same sport, same rink size, same three periods. The calendars are where the two leagues stop resembling each other.</p>
+      </div>
+      <p>An NHL team plays eighty-two games between early October and mid-April, roughly every other night, then up to four rounds of best-of-seven playoffs that can run into June. A PWHL team plays about thirty games in a season that starts in late autumn and finishes with playoffs in the spring. The NHL season is a long grind you dip into; the PWHL season is short enough that every game moves the standings.</p>
+      <div class="facts">
+        <div>
+          <dt>NHL: 82 games</dt>
+          <dd>October to April, then four playoff rounds. Back-to-back games on consecutive nights are normal, and the travel is the reason lineups change so often.</dd>
+        </div>
+        <div>
+          <dt>PWHL: about 30 games</dt>
+          <dd>Late autumn into spring, with a short playoff bracket. Fewer games means a single losing streak can decide a season, which is why the standings stay tight all year.</dd>
+        </div>
+        <div>
+          <dt>Both: the same hour of hockey</dt>
+          <dd>Three twenty-minute periods, a seventeen-minute break in the middle, and about two and a half hours in the building either way.</dd>
+        </div>
+        <div>
+          <dt>Both: mostly evening starts</dt>
+          <dd>Weeknight games usually drop the puck at 7:00 local. Weekend matinees are the easiest first game to attend, and the easiest to take a child to.</dd>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nhl" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>A sample week in the NHL</h2>
+        <p>Seven nights, seven games, and a reasonably typical spread of start times across the continent.</p>
+      </div>
+      <p class="meta" style="margin-bottom:.6rem">Sample week. Dates and matchups are illustrative — check the league site for the real schedule. All times Eastern.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>One week of an NHL season, as a new viewer would meet it.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Matchup</th>
+              <th scope="col">Puck drop</th>
+              <th scope="col">How to watch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monday</td>
+              <td>Toronto at Boston</td>
+              <td>7:00 PM ET</td>
+              <td>National broadcast</td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td>Colorado at Dallas</td>
+              <td>8:00 PM ET</td>
+              <td>Regional network, out of market on streaming</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td>New York Rangers at New Jersey</td>
+              <td>7:30 PM ET</td>
+              <td>Rivalry night, national broadcast</td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td>Edmonton at Vancouver</td>
+              <td>10:00 PM ET</td>
+              <td>Late game, streaming only</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>Detroit at Chicago</td>
+              <td>8:30 PM ET</td>
+              <td>Regional network</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>Boston at Montréal</td>
+              <td>7:00 PM ET</td>
+              <td>Saturday night national broadcast</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>Seattle at Vegas</td>
+              <td>8:00 PM ET</td>
+              <td>Streaming only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta" style="margin-top:.9rem">Saturday night is the game to watch if you only watch one. It is the night the league schedules its biggest rivalry, and the broadcast assumes you already know the teams.</p>
+    </div>
+  </section>
+
+  <section class="section" id="pwhl" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>A sample week in the PWHL</h2>
+        <p>Five games across eight clubs, with more afternoon starts than you will find in the NHL.</p>
+      </div>
+      <p class="meta" style="margin-bottom:.6rem">Sample week. Dates and matchups are illustrative — check the league site for the real schedule. All times Eastern.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>One week of a PWHL season.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Matchup</th>
+              <th scope="col">Puck drop</th>
+              <th scope="col">How to watch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wednesday</td>
+              <td>Boston Fleet at Montréal Victoire</td>
+              <td>7:00 PM ET</td>
+              <td>League streaming, regional broadcast in Canada</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>Toronto Sceptres at Ottawa Charge</td>
+              <td>7:00 PM ET</td>
+              <td>National broadcast</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td>Minnesota Frost at New York Sirens</td>
+              <td>2:00 PM ET</td>
+              <td>Afternoon national broadcast</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td>Vancouver Goldeneyes at Seattle Torrent</td>
+              <td>4:00 PM ET</td>
+              <td>League streaming</td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td>Ottawa Charge at Boston Fleet</td>
+              <td>7:00 PM ET</td>
+              <td>League streaming</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta" style="margin-top:.9rem">With eight clubs, most weeks include every team at least once. If you follow one club, you will know its next game without opening an app — that is the upside of a short schedule.</p>
+    </div>
+  </section>
+
+  <section class="section" id="times" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Time zones, quickly</h2>
+        <p>Schedules are published in Eastern time, which is the reason half the country misses the first period.</p>
+      </div>
+      <div class="callout">
+        <h3>Three conversions worth memorizing</h3>
+        <ul>
+          <li>Eastern to Central: subtract one hour. A 7:00 PM ET puck drop is 6:00 PM in Chicago and 5:00 PM in Denver.</li>
+          <li>West coast home games usually start at 10:00 PM ET, which is 9:00 PM Central. That is a commitment, not an evening.</li>
+          <li>Weekend matinees are published in the home team's local time on most team sites, so a "12:30" game in Vancouver is mid-afternoon for everyone else.</li>
+        </ul>
+      </div>
+      <blockquote class="quote">
+        <p>Pick the games you can actually stay awake for. A season followed badly is better than a season followed in highlights.</p>
+        <footer>Tess Lindqvist, teams editor</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section" id="check" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where the real schedule lives</h2>
+        <p>Start times move. Always check the league before you drive to a rink or plan an evening around a game.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>The NHL</h3>
+          <p>The official site carries every game, every start time and every broadcast, in your local time zone if you let it. Team sites are faster with last-minute changes.</p>
+          <p class="meta"><a href__="https://www.nhl.com/">nhl.com</a></p>
+        </article>
+        <article class="card">
+          <h3>The PWHL</h3>
+          <p>The league site lists the full season, including which games are free to stream and which need a subscription.</p>
+          <p class="meta"><a href__="https://www.thepwhl.com/">thepwhl.com</a></p>
+        </article>
+        <article class="card">
+          <h3>Closer to home</h3>
+          <p>Our own viewing page covers rinks you can drive to, streaming costs, and a November calendar for the Northern Lights league.</p>
+          <a class="card-link" href__="watch.html">Where to watch</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where to go next</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Get something to wear</h3>
+          <p>What is worth buying in both leagues, what a jersey should cost, and how to spot a fake.</p>
+          <a class="card-link" href__="merch.html">Merchandise</a>
+        </article>
+        <article class="card">
+          <h3>Learn the rules before the puck drops</h3>
+          <p>Offside, icing, penalties, and where the PWHL differs from the NHL.</p>
+          <a class="card-link" href__="rules.html">Read the rules</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href__="index.html">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span class="brand-text">
+          <span class="brand-name">Rink Ready</span>
+          <span class="brand-tag">Women's hockey, explained</span>
+        </span>
+      </a>
+      <p>A free, volunteer-run guide to the women's game. No advertising from teams or leagues, and we don't sell your email address to anyone.</p>
+      <p>Questions, corrections, or a rule we got wrong? Write to <a href__="mailto:hello@rinkready.example">hello@rinkready.example</a>.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul class="footer-nav">
+        <li><a href__="index.html">Home</a></li>
+        <li><a href__="rules.html">The rules, in plain language</a></li>
+        <li><a href__="watch.html">Where to watch</a></li>
+        <li><a href__="teams.html">Teams &amp; follows</a></li>
+        <li><a href__="merch.html">Merchandise</a></li>
+        <li><a href__="schedules.html">Schedules</a></li>
+      </ul>
+    </div>
+    <p class="footer-notice">This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.</p>
+  </div>
+</footer>
+
+</body>
+</html>
