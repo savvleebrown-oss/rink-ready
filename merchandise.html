@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merchandise — Rink Ready</title>
+<meta name="description" content="What hockey merchandise is worth buying in the NHL and the PWHL: jersey tiers, what each costs, sizing, how to spot a fake, and where to buy.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--ink:#0f1b26;--ink-2:#46565f;--ice:#f3f7f9;--paper:#ffffff;--line:#dbe4ea;--deep:#102a36;--accent:#b93a2b;--accent-dark:#93291d;--accent-2:#f8e8e4;--radius:16px;--wrap:70rem}
+html{-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column;min-height:100vh;margin:0;background:var(--ice);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.65}
+h1,h2,h3,h4{margin:0 0 .55em;line-height:1.12;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(2rem,1.4rem + 2.9vw,3.4rem);line-height:1.04}
+h2{font-size:clamp(1.45rem,1.2rem + 1.2vw,2.05rem)}
+h3{font-size:1.1rem;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{color:var(--accent-dark)}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+main{flex:1}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.5rem)}
+.skip{position:absolute;left:-9999px;top:0;z-index:30;padding:.7rem 1rem;background:var(--paper);color:var(--ink);font-weight:700}
+.skip:focus{left:0}
+.notice{background:var(--deep);color:#e4eef3}
+.notice p{max-width:var(--wrap);margin:0 auto;padding:.62rem clamp(1.1rem,4vw,2.5rem);font-size:.76rem;line-height:1.5;letter-spacing:.01em;text-align:center}
+.masthead{background:var(--paper);border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;flex-direction:column;gap:.85rem;padding-block:1rem}
+@media (min-width:52rem){.masthead .wrap{flex-direction:row;align-items:center;justify-content:space-between}}
+.brand{display:flex;align-items:center;gap:.7rem;color:inherit;text-decoration:none}
+.brand-mark{display:grid;place-items:center;flex:0 0 auto;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--deep);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-size:.95rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.brand-tag{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.nav ul{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
+.nav a{display:block;padding:.5rem .85rem;border:1px solid var(--line);border-radius:999px;background:#fbfdfe;color:var(--ink-2);font-size:.86rem;font-weight:600;text-decoration:none}
+.nav a:hover{background:var(--ice);border-color:#c2d0d9;color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.hero{background:linear-gradient(180deg,#fff,var(--ice));border-bottom:1px solid var(--line);padding-block:clamp(2.1rem,5vw,3.8rem)}
+.hero .wrap{display:grid;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+@media (min-width:56rem){.hero .wrap{grid-template-columns:1.12fr .88fr}}
+.hero-inner .wrap{display:block}
+.hero-inner h1{font-size:clamp(1.9rem,1.35rem + 2.3vw,2.9rem)}
+.eyebrow{margin:0 0 .9rem;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.lede{max-width:46ch;font-size:clamp(1.04rem,1rem + .35vw,1.18rem);color:var(--ink-2)}
+.hero-inner .lede{max-width:64ch}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.78rem 1.3rem;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:#fff;font-size:.93rem;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn.ghost{background:transparent;border-color:#bdcbd4;color:var(--ink)}
+.btn.ghost:hover{background:var(--paper);border-color:var(--ink-2);color:var(--ink)}
+.section{padding-block:clamp(2.1rem,4.5vw,3.4rem)}
+.section-head{max-width:60ch;margin-bottom:1.7rem}
+.section-head h2{margin-bottom:.4rem}
+.section-head p{margin:0;color:var(--ink-2)}
+.muted{color:var(--ink-2)}
+.meta{margin:0;font-size:.78rem;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem}
+.card{display:flex;flex-direction:column;padding:1.35rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.card h3{margin-bottom:.35rem}
+.card p{font-size:.94rem;color:var(--ink-2)}
+.card-link{margin-top:auto;padding-top:.6rem;font-size:.88rem;font-weight:700;text-decoration:none}
+.card-link:hover{text-decoration:underline}
+.pill{display:inline-block;margin:0 0 .6rem;padding:.22rem .6rem;border-radius:999px;background:var(--accent-2);color:var(--accent-dark);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.facts{display:grid;gap:.85rem;margin:0}
+.facts div{padding:.9rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.facts dt{font-weight:800;font-size:.98rem}
+.facts dd{margin:.25rem 0 0;font-size:.92rem;color:var(--ink-2)}
+@media (min-width:48rem){.facts{grid-template-columns:repeat(2,1fr)}}
+.table-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;min-width:38rem;border-collapse:collapse;font-size:.92rem}
+caption{padding:.85rem 1rem;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:.8rem;text-align:left}
+th,td{padding:.7rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#f7fafb;color:var(--ink-2);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.jump a{display:block;padding:.4rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-2);font-size:.8rem;font-weight:600;text-decoration:none}
+.jump a:hover{border-color:var(--ink-2);color:var(--ink)}
+.quote{margin:1.5rem 0 0;padding:1.3rem 1.5rem;background:var(--paper);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-style:italic;font-size:1.12rem;line-height:1.5}
+.quote p{margin:0}
+.quote footer{margin-top:.8rem;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-style:normal;font-size:.8rem;color:var(--ink-2)}
+.callout{padding:1.35rem;background:var(--accent-2);border:1px solid #eed3cc;border-radius:var(--radius)}
+.callout h2,.callout h3{color:#8d2a1e}
+.callout ul{margin:0;padding-left:1.1rem}
+.callout li{margin-bottom:.45rem;font-size:.94rem}
+.callout li:last-child{margin-bottom:0}
+.rink-figure{padding:1rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 20px 44px -34px rgba(16,42,54,.55)}
+figure{margin:0 0 1.5rem}
+figcaption{margin-top:.7rem;font-size:.78rem;color:var(--ink-2);text-align:center}
+.site-footer{margin-top:auto;background:var(--deep);color:#c9dbe4}
+.site-footer .wrap{display:grid;gap:1.8rem;padding-block:clamp(2rem,4vw,3rem)}
+@media (min-width:52rem){.site-footer .wrap{grid-template-columns:1.3fr 1fr}}
+.site-footer h2{margin-bottom:.7rem;color:#fff;font-size:.72rem;letter-spacing:.18em}
+.site-footer p{margin:0 0 .7rem;font-size:.9rem;color:#b3c8d3}
+.site-footer a{color:#fff}
+.site-footer .brand-name{color:#fff}
+.site-footer .brand-tag{color:#9fb8c5}
+.footer-nav{display:grid;gap:.4rem;margin:0;padding:0;list-style:none;font-size:.92rem}
+.footer-nav a{text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+.footer-notice{grid-column:1/-1;margin:0;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.18);font-size:.76rem;line-height:1.6;color:#a6bfcb}
+</style>
+</head>
+<body>
+<a class="skip" href__="#main">Skip to content</a>
+
+<div class="notice" role="note">
+  <p>This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.</p>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href__="index.html">
+      <span class="brand-mark" aria-hidden="true">RR</span>
+      <span class="brand-text">
+        <span class="brand-name">Rink Ready</span>
+        <span class="brand-tag">Women's hockey, explained</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href__="index.html">Home</a></li>
+        <li><a href__="rules.html">Rules</a></li>
+        <li><a href__="watch.html">Where to Watch</a></li>
+        <li><a href__="teams.html">Teams &amp; Follows</a></li>
+        <li><a href__="merch.html" aria-current="page">Merch</a></li>
+        <li><a href__="schedules.html">Schedules</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero hero-inner">
+    <div class="wrap">
+      <p class="eyebrow">Merchandise</p>
+      <h1>Buy one thing. Wear it to a game. Then decide.</h1>
+      <p class="lede">Hockey merchandise is a small, expensive world full of near-identical products. Here is what is worth the money in the NHL and the PWHL, what to skip in your first season, and how to avoid paying ninety dollars for a shirt that will not survive a wash.</p>
+      <ul class="jump">
+        <li><a href__="#first">Start with one thing</a></li>
+        <li><a href__="#nhl">The NHL</a></li>
+        <li><a href__="#pwhl">The PWHL</a></li>
+        <li><a href__="#compare">Side by side</a></li>
+        <li><a href__="#fakes">Spotting a fake</a></li>
+        <li><a href__="#buy">Where to buy</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="first">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Start with one thing</h2>
+        <p>Nobody needs a full closet to belong in a building. Most regulars own two items and wear one of them every week.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <p class="pill">Cheapest way in</p>
+          <h3>A hat</h3>
+          <p>Twenty to thirty-five dollars, one size for most people, and it survives being stuffed into a coat pocket for a season. If you are not sure about a team yet, buy the hat and wait.</p>
+        </article>
+        <article class="card">
+          <p class="pill">The expensive one</p>
+          <h3>A jersey</h3>
+          <p>Buy it only after you have watched the team four or five times and still like them. Jerseys are cut large on purpose, to fit over a hoodie in a cold building, so do not size up out of habit.</p>
+        </article>
+        <article class="card">
+          <p class="pill">The underrated one</p>
+          <h3>A hoodie or a scarf</h3>
+          <p>Arenas are cold and a hoodie gets worn on days that have nothing to do with hockey, which is how merchandise actually earns its price. A scarf is the cheapest way to look like a regular.</p>
+        </article>
+      </div>
+      <blockquote class="quote">
+        <p>Every bad jersey purchase I have made was a jersey I bought before I had watched the team play.</p>
+        <footer>Priya Raman, viewing editor</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section" id="nhl" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The NHL: three tiers of jersey, one honest recommendation</h2>
+        <p>Every NHL club sells the same three products at wildly different prices, and the difference between them is fabric and stitching, not how the logo looks.</p>
+      </div>
+      <p>The crest is the part that gives a cheap jersey away. On the least expensive tier it is printed flat; on the top tier it is the same layered, stitched crest the players wear. Everything else is weight: the fabric, the shoulder panels, the way the collar sits. None of it changes how the jersey looks from the far side of a rink.</p>
+      <p class="meta" style="margin-bottom:.6rem">Scroll the table sideways on a phone.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Prices are typical new retail in US dollars and move with the season.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">What it actually is</th>
+              <th scope="col">Rough price</th>
+              <th scope="col">Who it is for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Replica</td>
+              <td>Printed or lightly stitched crest, lighter fabric, looser cut, machine washable without drama.</td>
+              <td>$130 to $190</td>
+              <td>Almost everyone. This is the jersey that gets worn, spilled on, and worn again.</td>
+            </tr>
+            <tr>
+              <td>Mid-tier stitched</td>
+              <td>Sewn crest, heavier fabric, a cut closer to what the players wear.</td>
+              <td>$220 to $280</td>
+              <td>The person who wears it to every home game and wants it to last a decade.</td>
+            </tr>
+            <tr>
+              <td>Authentic</td>
+              <td>The on-ice specification, in numbered sizing, with the fight strap and the reinforced elbows.</td>
+              <td>$300 to $450</td>
+              <td>Collectors, and anyone buying one jersey to keep forever.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="facts" style="margin-top:1rem">
+        <div>
+          <dt>Names and numbers cost extra</dt>
+          <dd>Most replicas are sold blank, with lettering added for thirty to sixty dollars. A blank jersey is cheaper, and it never becomes out of date when a player is traded.</dd>
+        </div>
+        <div>
+          <dt>The supplier has changed before</dt>
+          <dd>The league's on-ice jerseys are made by Fanatics now, after a decade of Adidas and Reebok before that. Older Adidas and Reebok jerseys are still everywhere secondhand, and they are usually better value than a new replica.</dd>
+        </div>
+        <div>
+          <dt>Third jerseys are a trap</dt>
+          <dd>Alternate and special-edition designs are the most expensive and the shortest-lived. If you love one, buy it; do not buy it hoping it will be rare.</dd>
+        </div>
+        <div>
+          <dt>Nothing here needs to be new</dt>
+          <dd>The NHL has the deepest resale market in hockey. A jersey from ten seasons ago costs a third of a new one and looks better at a game than anything in the shop.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="pwhl" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The PWHL: a smaller catalogue that sells out faster</h2>
+        <p>The Professional Women's Hockey League sells less merchandise than the NHL and moves it quicker. That changes how you should shop.</p>
+      </div>
+      <p>Eight clubs means eight choices, not thirty-two, and the production runs behind those eight are far smaller. The practical result is that the thing you want is often sold out in your size, and the thing that is in stock is a hat. That is not a reason to skip it; it is a reason to buy when you see it rather than waiting for a sale that may never come.</p>
+      <dl class="facts">
+        <div>
+          <dt>Sizing runs closer to true</dt>
+          <dd>PWHL replica jerseys are cut closer to a regular shirt than NHL replicas. If you are between sizes and plan to wear a hoodie underneath, size up once.</dd>
+        </div>
+        <div>
+          <dt>Expansion clubs go first</dt>
+          <dd>The newest clubs have the smallest runs. If you want a jersey for Seattle or Vancouver, buy it the week you decide, not in March.</dd>
+        </div>
+        <div>
+          <dt>The resale market is thin</dt>
+          <dd>There is no deep secondhand market yet. A used PWHL jersey usually costs close to a new one, so buying new is the sensible move here in a way it is not in the NHL.</dd>
+        </div>
+        <div>
+          <dt>The money goes somewhere specific</dt>
+          <dd>League merchandise is sold through the league's own shop, and a meaningful share of it supports the clubs directly. That is the honest reason to buy from the league rather than a reseller.</dd>
+        </div>
+      </dl>
+      <p class="meta" style="margin-top:1rem">Player names are the hard part. PWHL rosters turn over faster than the merchandise does, so a blank jersey is the safer buy if you are new to a club.</p>
+    </div>
+  </section>
+
+  <section class="section" id="compare" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Side by side</h2>
+        <p>The same six questions, answered for both leagues.</p>
+      </div>
+      <p class="meta" style="margin-bottom:.6rem">Scroll the table sideways on a phone.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Typical prices in US dollars.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">NHL</th>
+              <th scope="col">PWHL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Replica jersey</td>
+              <td>$130 to $190, with lettering extra</td>
+              <td>$110 to $160, often with a player already on it</td>
+            </tr>
+            <tr>
+              <td>Clubs to choose from</td>
+              <td>32</td>
+              <td>8</td>
+            </tr>
+            <tr>
+              <td>Easiest thing to buy</td>
+              <td>Anything, in any size, at any time of year</td>
+              <td>A hat or a hoodie</td>
+            </tr>
+            <tr>
+              <td>Hardest thing to buy</td>
+              <td>One specific player's authentic jersey in your size</td>
+              <td>A jersey for the newest clubs, once the season starts</td>
+            </tr>
+            <tr>
+              <td>Where it is sold</td>
+              <td>League shop, team store, big sporting-goods retailers</td>
+              <td>League shop, and tables by the door at the rink</td>
+            </tr>
+            <tr>
+              <td>Secondhand market</td>
+              <td>Deep, cheap, and worth using</td>
+              <td>Small, so buy new</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fakes" style="padding-top:0">
+    <div class="wrap">
+      <div class="callout">
+        <h2>Four ways to spot a fake</h2>
+        <ul>
+          <li>The crest is printed flat and shiny instead of layered or textured. Run a thumb across it; a real crest has a raised edge.</li>
+          <li>The number font is wrong. Every club has its own numeral style, and counterfeiters use one generic font for all of them. Look at the shape of the 1 and the 7.</li>
+          <li>The story does not add up: a fight strap on a design from a season that did not have one, or a modern sponsor patch on a jersey sold as vintage.</li>
+          <li>The price is too good. An eighty-dollar "authentic" jersey is not one, and a seller who cannot name the season of the design is guessing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buy" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where to buy, in order of trust</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>The league shops</h3>
+          <p>Both leagues run their own stores, and both are the safest place to buy anything new. Start here for a jersey and work backwards if the price hurts.</p>
+          <p class="meta">NHL: <a href__="https://www.nhl.com/">nhl.com</a> · PWHL: <a href__="https://www.thepwhl.com/">thepwhl.com</a></p>
+        </article>
+        <article class="card">
+          <h3>The table by the door</h3>
+          <p>Most rinks sell merchandise on the concourse before the game. No shipping, no return paperwork, and you can try the size on over the coat you are already wearing.</p>
+        </article>
+        <article class="card">
+          <h3>Secondhand, carefully</h3>
+          <p>Older NHL jerseys are the best value in hockey, as long as you can see the crest and the stitching in person. Skip anything you can only look at through a photograph.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where to go next</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Find a game to wear it to</h3>
+          <p>Both leagues' calendars on one page, plus a sample week from each so you can see the rhythm of a season.</p>
+          <a class="card-link" href__="schedules.html">See the schedules</a>
+        </article>
+        <article class="card">
+          <h3>Learn what the jersey means</h3>
+          <p>Offside, icing, penalties and the calls everyone in the building yells about.</p>
+          <a class="card-link" href__="rules.html">Read the rules</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href__="index.html">
+        <span class="brand-mark" aria-hidden="true">RR</span>
+        <span class="brand-text">
+          <span class="brand-name">Rink Ready</span>
+          <span class="brand-tag">Women's hockey, explained</span>
+        </span>
+      </a>
+      <p>A free, volunteer-run guide to the women's game. No advertising from teams or leagues, and we don't sell your email address to anyone.</p>
+      <p>Questions, corrections, or a rule we got wrong? Write to <a href__="mailto:hello@rinkready.example">hello@rinkready.example</a>.</p>
+    </div>
+    <div>
+      <h2>Pages</h2>
+      <ul class="footer-nav">
+        <li><a href__="index.html">Home</a></li>
+        <li><a href__="rules.html">The rules, in plain language</a></li>
+        <li><a href__="watch.html">Where to watch</a></li>
+        <li><a href__="teams.html">Teams &amp; follows</a></li>
+        <li><a href__="merch.html">Merchandise</a></li>
+        <li><a href__="schedules.html">Schedules</a></li>
+      </ul>
+    </div>
+    <p class="footer-notice">This is a fictional website created for educational purposes as part of MKTG:4400 at the University of Iowa. It is not a real business.</p>
+  </div>
+</footer>
+
+</body>
+</html>
